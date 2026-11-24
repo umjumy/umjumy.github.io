@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg">
+    <title>International Standard · Smart Factory Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="./iso26787/assets/css/styles.css">
+    <style>
+      .std-list { display: grid; gap: 1.2rem; margin-top: 1.8rem; }
+      a.std-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; text-decoration: none; background: #fff; border: 1px solid var(--gray-200); border-radius: 14px; padding: 1.6rem 1.8rem; transition: border-color 0.2s; }
+      a.std-card:hover { border-color: var(--accent); }
+      .std-card h3 { font-size: 1.15rem; margin: 0.2rem 0 0.4rem; }
+      .std-card p { color: var(--gray-600); font-size: 0.9rem; }
+      .std-card .go { font-size: 1.4rem; color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <nav class="top">
+      <a href="../index.html" class="nav-logo"><img src="../assets/logo+name.png" alt="SmartFactoryLab"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#research">Research Area</a></li>
+        <li><a href="../members/index.html">Members</a></li>
+        <li><a href="../publications/index.html">Publications</a></li>
+        <li><a href="../lab-news.html">Lab News</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <header class="page-header">
+      <div class="inner">
+        <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><span>International Standard</span></div>
+        <h1>International <em>Standard</em></h1>
+        <p class="lead">International standards developed by Smart Factory Lab in ISO committees.</p>
+      </div>
+    </header>
+
+    <div class="main">
+      <section class="block">
+        <p class="section-label">Projects</p>
+        <h2 class="section-title">Standards in development</h2>
+        <div class="std-list">
+          <a class="std-card" href="./iso26787/">
+            <div>
+              <p class="mono" style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--gray-400);">ISO/TC 184/SC 4/JWG 16</p>
+              <h3>ISO 26787 · Product data visualization supported by AI-based object detection</h3>
+              <p>Using AI to recognize products in camera images and show their product data. Part 1 approved Nov 2026.</p>
+            </div>
+            <span class="go">→</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      © 2026 SmartFactoryLab · Kyung Hee University · <a href="../index.html">umjumy.github.io</a>
+    </footer>
+
+    <script src="./iso26787/assets/js/main.js"></script>
+  </body>
+</html>
