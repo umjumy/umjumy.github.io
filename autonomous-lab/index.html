@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Autonomous manufacturing framework applied to an autonomous laboratory: Dataset, Automation and HMI demos.">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg">
+    <title>Autonomous Lab · Smart Factory Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="../international-standard/iso26787/assets/css/styles.css">
+    <style>
+      .demo { margin-top: 1.8rem; display: grid; gap: 1.2rem; }
+      .demo.two { grid-template-columns: 1fr 1fr; }
+      .vid { background: #fff; border: 1px solid var(--gray-200); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
+      .vid video { display: block; width: 100%; height: auto; background: var(--navy); }
+      .vid figcaption { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.7rem 1rem; font-size: 0.86rem; color: var(--gray-600); }
+      .vid figcaption b { color: var(--text); font-weight: 600; }
+      .vid figcaption .mono { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--accent); white-space: nowrap; }
+      .demo.pair { grid-template-columns: 1fr auto 1.5fr; align-items: start; }
+      .pair-arrow { align-self: center; color: var(--gray-400); font-size: 1.4rem; }
+      .section-desc, .page-header .lead { max-width: none; }
+      .info { margin-top: 0; margin-bottom: 4.5rem; }
+      .hmi-wrap { max-width: 860px; }
+      a.flow-step { text-decoration: none; color: inherit; transition: border-color 0.2s; }
+      a.flow-step:hover { border-color: var(--accent); }
+      .flow-step span { width: auto; padding: 0 8px; border-radius: 999px; }
+      .num { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-right: 0.4rem; }
+      @media (max-width: 900px) { .demo.two, .demo.pair { grid-template-columns: 1fr; } .pair-arrow { transform: rotate(90deg); justify-self: center; } }
+    </style>
+  </head>
+  <body>
+    <nav class="top">
+      <a href="../index.html" class="nav-logo">
+        <img src="../assets/logo+name.png" alt="SmartFactoryLab">
+        <span class="tag">Autonomous Lab</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#framework">Framework</a></li>
+        <li><a href="#usecase">Use Case</a></li>
+        <li><a href="#dataset">Dataset</a></li>
+        <li><a href="#automation">Automation</a></li>
+        <li><a href="#hmi">HMI</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <header class="page-header">
+      <div class="inner">
+        <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../index.html#research">Research</a><span>/</span><span>Autonomous Lab</span></div>
+        <h1>Integrated Autonomous Manufacturing Framework<br><em>Autonomous Laboratory Use Case</em></h1>
+        <p class="lead">One framework that connects data, robots and people, applied to a bio-process autonomous laboratory.</p>
+        <div class="stats">
+          <div class="stat"><b>Dataset</b><span>Synthetic training data</span></div>
+          <div class="stat"><b>Automation</b><span>Agents run the real robot</span></div>
+          <div class="stat"><b>HMI</b><span>Request → experiment recipe</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main">
+      <dl class="info" aria-label="Project information">
+        <div><dt>Project</dt><dd>Step-by-Step Autonomous Manufacturing: From Dataset Construction to Generative AI (Digital Columbus Project)</dd></div>
+        <div><dt>Funding</dt><dd>Institute of Information &amp; Communications Technology Planning &amp; Evaluation (IITP), Ministry of Science and ICT (MSIT), Korea</dd></div>
+        <div><dt>Grant No.</dt><dd>RS-2025-02219563 · Apr 2025 – Dec 2032</dd></div>
+        <div><dt>Institutions</dt><dd>Kyung Hee University (lead) · Korea University</dd></div>
+      </dl>
+
+      <section class="block" id="framework">
+        <p class="section-label">Framework</p>
+        <h2 class="section-title">Integrated Autonomous Manufacturing Framework</h2>
+        <p class="section-desc">Every asset (robot, machine, manual, worker) becomes an agent. Agents talk in natural language and combine into larger units.</p>
+        <figure class="figure-box">
+          <img src="./assets/img/framework.png" alt="Holonic autonomous manufacturing framework: supervisory holons, asset holons and physical assets">
+          <figcaption>Holonic structure of the Integrated Autonomous Manufacturing Framework</figcaption>
+        </figure>
+      </section>
+
+      <section class="block" id="usecase">
+        <p class="section-label">Use Case</p>
+        <h2 class="section-title">Bio-Process Autonomous Manufacturing:<br>PrestigeBio Autonomous Laboratory</h2>
+        <p class="section-desc">A researcher's request becomes an experiment recipe, a virtual lab and a robot that dispenses reagent into a 6-well plate.</p>
+        <div class="flow">
+          <a class="flow-step" href="#dataset"><span>01</span><b>Dataset</b><p>Sim-to-Real dataset for pipette dispensing</p></a>
+          <div class="flow-arrow">→</div>
+          <a class="flow-step" href="#automation"><span>02</span><b>Automation</b><p>Physical AI robot manipulation with a multimodal LLM</p></a>
+          <div class="flow-arrow">→</div>
+          <a class="flow-step" href="#hmi"><span>03</span><b>HMI</b><p>Senescent-cell pretrained model for recipe generation</p></a>
+        </div>
+      </section>
+
+      <section class="block" id="dataset">
+        <p class="section-label">01 · Dataset</p>
+        <h2 class="section-title">Sim-to-Real Dataset for Pipette Dispensing</h2>
+        <p class="section-desc">The virtual pipetting cell is built automatically in Isaac Sim, then a world model turns it into realistic lab scenes.</p>
+        <div class="demo pair">
+          <figure class="vid">
+            <video src="./assets/video/dataset_input.mp4" poster="./assets/img/dataset_input_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+            <figcaption><span class="mono">INPUT</span><b>Simulation maps</b>depth · edge · seg · mask</figcaption>
+          </figure>
+          <div class="pair-arrow">→</div>
+          <figure class="vid">
+            <video src="./assets/video/dataset_cosmos.mp4" poster="./assets/img/dataset_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+            <figcaption><span class="mono">OUTPUT</span><b>Generated scenes</b>NVIDIA Cosmos · 3 lab environments</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" id="automation">
+        <p class="section-label">02 · Automation</p>
+        <h2 class="section-title">Physical AI Robot Manipulation with a Multimodal LLM</h2>
+        <p class="section-desc">The executor agent watches the camera, decides the next move and corrects itself on the real robot (closed loop).</p>
+        <div class="demo">
+          <figure class="vid">
+            <video src="./assets/video/automation_full_sequence.mp4" poster="./assets/img/automation_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+            <figcaption><span class="mono">FULL RUN</span><b>Supervisor → Executor</b>pick pipette, dispense into well A2 · 8× speed</figcaption>
+          </figure>
+          <figure class="vid">
+            <video src="./assets/video/automation_pipetting.mp4" poster="./assets/img/pipetting_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+            <figcaption><span class="mono">DISPENSING</span><b>Aspirate ~10 ml, fill wells</b>retries after adding a learned path · 8× speed</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" id="hmi">
+        <p class="section-label">03 · HMI</p>
+        <h2 class="section-title">Senescent-Cell Pretrained Model for Experiment Recipes</h2>
+        <p class="section-desc">One sentence in, a 6-well recipe out: paper search, evidence extraction and recipe, with paper values and suggested values marked.</p>
+        <div class="demo hmi-wrap">
+          <figure class="vid">
+            <video src="./assets/video/hmi_recipe.mp4" poster="./assets/img/hmi_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+            <figcaption><span class="mono">UI</span><b>Senescent-cell recipe AI</b>paper search → evidence → recipe (UI in Korean)</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      This work was supported by IITP grant funded by the Korea government (MSIT) (No. RS-2025-02219563).<br>© 2026 SmartFactoryLab · Kyung Hee University · <a href="../index.html">umjumy.github.io</a>
+    </footer>
+
+    <script src="../international-standard/iso26787/assets/js/main.js"></script>
+  </body>
+</html>

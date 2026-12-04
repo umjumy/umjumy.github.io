@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg">
+    <title>Projects · Smart Factory Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="../international-standard/iso26787/assets/css/styles.css">
+    <style>
+      .proj-list { display: grid; gap: 1.2rem; margin-top: 1.8rem; }
+      a.proj-card { display: grid; grid-template-columns: 220px 1fr auto; align-items: center; gap: 1.6rem; text-decoration: none; background: #fff; border: 1px solid var(--gray-200); border-radius: 14px; padding: 1.2rem 1.6rem 1.2rem 1.2rem; transition: border-color 0.2s, transform 0.2s; }
+      a.proj-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+      .proj-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
+      .proj-card .mono { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--gray-400); }
+      .proj-card h3 { font-size: 1.15rem; margin: 0.2rem 0 0.4rem; }
+      .proj-card p { color: var(--gray-600); font-size: 0.9rem; }
+      .proj-card .go { font-size: 1.4rem; color: var(--accent); }
+      @media (max-width: 900px) { a.proj-card { grid-template-columns: 1fr; } .proj-card .go { display: none; } }
+    </style>
+  </head>
+  <body>
+    <nav class="top">
+      <a href="../index.html" class="nav-logo"><img src="../assets/logo+name.png" alt="SmartFactoryLab"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#research">Research Area</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="../members/index.html">Members</a></li>
+        <li><a href="../publications/index.html">Publications</a></li>
+        <li><a href="../lab-news.html">Lab News</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <header class="page-header">
+      <div class="inner">
+        <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Projects</span></div>
+        <h1>Ongoing <em>Projects</em></h1>
+        <p class="lead">Research projects carried out by Smart Factory Lab.</p>
+      </div>
+    </header>
+
+    <div class="main">
+      <section class="block">
+        <div class="proj-list">
+          <a class="proj-card" href="../autonomous-lab/index.html">
+            <img src="../autonomous-lab/assets/img/project_thumb.jpg" alt="Robot dispensing reagent into a well plate">
+            <div>
+              <p class="mono">IITP · Digital Columbus Project · 2025–2032</p>
+              <h3>Integrated Autonomous Manufacturing Framework</h3>
+              <p>Dataset, Automation and HMI in one framework, demonstrated in an autonomous laboratory.</p>
+            </div>
+            <span class="go">→</span>
+          </a>
+          <a class="proj-card" href="../international-standard/iso26787/index.html">
+            <img src="../international-standard/iso26787/assets/img/2026-11-hangzhou.jpg" alt="ISO meeting in Hangzhou">
+            <div>
+              <p class="mono">ISO/TC 184/SC 4/JWG 16 · International Standard</p>
+              <h3>ISO 26787 · Product data visualization supported by AI-based object detection</h3>
+              <p>Using AI to recognize products in camera images and show their product data. Part 1 approved Nov 2026.</p>
+            </div>
+            <span class="go">→</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      © 2026 SmartFactoryLab · Kyung Hee University · <a href="../index.html">umjumy.github.io</a>
+    </footer>
+
+    <script src="../international-standard/iso26787/assets/js/main.js"></script>
+  </body>
+</html>
