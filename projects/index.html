@@ -10,14 +10,13 @@
     <link rel="stylesheet" href="../international-standard/iso26787/assets/css/styles.css">
     <style>
       .proj-list { display: grid; gap: 1.2rem; margin-top: 1.8rem; }
-      a.proj-card { display: grid; grid-template-columns: 220px 1fr auto; align-items: center; gap: 1.6rem; text-decoration: none; background: #fff; border: 1px solid var(--gray-200); border-radius: 14px; padding: 1.2rem 1.6rem 1.2rem 1.2rem; transition: border-color 0.2s, transform 0.2s; }
+      a.proj-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; text-decoration: none; background: #fff; border: 1px solid var(--gray-200); border-radius: 14px; padding: 1.6rem 1.8rem; transition: border-color 0.2s, transform 0.2s; }
       a.proj-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-      .proj-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
       .proj-card .mono { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--gray-400); }
       .proj-card h3 { font-size: 1.15rem; margin: 0.2rem 0 0.4rem; }
       .proj-card p { color: var(--gray-600); font-size: 0.9rem; }
       .proj-card .go { font-size: 1.4rem; color: var(--accent); }
-      @media (max-width: 900px) { a.proj-card { grid-template-columns: 1fr; } .proj-card .go { display: none; } }
+      @media (max-width: 900px) { a.proj-card { padding: 1.2rem; } .proj-card .go { display: none; } }
     </style>
   </head>
   <body>
@@ -46,16 +45,14 @@
       <section class="block">
         <div class="proj-list">
           <a class="proj-card" href="../autonomous-lab/index.html">
-            <img src="../autonomous-lab/assets/img/project_thumb.jpg" alt="Robot dispensing reagent into a well plate">
             <div>
               <p class="mono">IITP · Digital Columbus Project · 2025–2032</p>
-              <h3>Integrated Autonomous Manufacturing Framework</h3>
-              <p>Dataset, Automation and HMI in one framework, demonstrated in an autonomous laboratory.</p>
+              <h3>Step-by-Step Autonomous Manufacturing: From Dataset Construction to Generative AI</h3>
+              <p>Dataset, Automation and HMI integrated into one framework, demonstrated in an autonomous laboratory.</p>
             </div>
             <span class="go">→</span>
           </a>
           <a class="proj-card" href="../international-standard/iso26787/index.html">
-            <img src="../international-standard/iso26787/assets/img/2026-11-hangzhou.jpg" alt="ISO meeting in Hangzhou">
             <div>
               <p class="mono">ISO/TC 184/SC 4/JWG 16 · International Standard</p>
               <h3>ISO 26787 · Product data visualization supported by AI-based object detection</h3>
