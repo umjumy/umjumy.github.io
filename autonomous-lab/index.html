@@ -25,8 +25,19 @@
       a.flow-step { text-decoration: none; color: inherit; transition: border-color 0.2s; }
       a.flow-step:hover { border-color: var(--accent); }
       .flow-step span { width: auto; padding: 0 8px; border-radius: 999px; }
+      .flow4 { display: grid; grid-template-columns: 0.9fr auto 1fr auto 1fr auto 1fr; gap: 0.8rem; align-items: stretch; margin: 1.8rem 0 0.4rem; }
+      .flow4 .flow-step { padding: 1.2rem; }
+      .flow-step.req { background: var(--navy); color: #fff; border-color: var(--navy); }
+      .flow-step.req b { color: var(--accent-light); }
+      .flow-step.req p { color: rgba(255, 255, 255, 0.8); font-style: italic; }
+      .flow-step.req span { background: var(--accent); }
+      .hand { align-self: center; display: grid; justify-items: center; gap: 0.2rem; color: var(--gray-400); font-size: 1.4rem; line-height: 1; }
+      .hand i { font-style: normal; }
+      .hand small { font-family: "JetBrains Mono", monospace; font-size: 0.66rem; color: var(--accent); text-align: center; max-width: 80px; line-height: 1.3; }
+      .next { margin-top: 1.2rem; display: inline-flex; gap: 0.6rem; align-items: center; font-size: 0.86rem; color: var(--gray-600); background: #fff; border: 1px dashed var(--accent-light); border-radius: 999px; padding: 0.4rem 1rem; text-decoration: none; }
+      .next b { color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 0.75rem; font-weight: 500; }
       .num { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-right: 0.4rem; }
-      @media (max-width: 900px) { .demo.two, .demo.pair { grid-template-columns: 1fr; } .pair-arrow { transform: rotate(90deg); justify-self: center; } }
+      @media (max-width: 900px) { .flow4 { grid-template-columns: 1fr; } .hand { display: flex; justify-content: center; align-items: center; gap: 0.5rem; } .nav-logo .tag { display: none; } .hand i { display: inline-block; transform: rotate(90deg); } .hand small { max-width: none; } .demo.two, .demo.pair { grid-template-columns: 1fr; } .pair-arrow { transform: rotate(90deg); justify-self: center; } }
     </style>
   </head>
   <body>
@@ -38,9 +49,9 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#framework">Framework</a></li>
         <li><a href="#usecase">Use Case</a></li>
+        <li><a href="#hmi">HMI</a></li>
         <li><a href="#dataset">Dataset</a></li>
         <li><a href="#automation">Automation</a></li>
-        <li><a href="#hmi">HMI</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </nav>
@@ -51,9 +62,9 @@
         <h1>Integrated Autonomous Manufacturing Framework<br><em>Autonomous Laboratory Use Case</em></h1>
         <p class="lead">One framework that connects data, robots and people, applied to a bio-process autonomous laboratory.</p>
         <div class="stats">
-          <div class="stat"><b>Dataset</b><span>Synthetic training data</span></div>
-          <div class="stat"><b>Automation</b><span>Agents run the real robot</span></div>
           <div class="stat"><b>HMI</b><span>Request → experiment recipe</span></div>
+          <div class="stat"><b>Dataset</b><span>Virtual lab and training data</span></div>
+          <div class="stat"><b>Automation</b><span>Agents run the real robot</span></div>
         </div>
       </div>
     </header>
@@ -79,20 +90,37 @@
       <section class="block" id="usecase">
         <p class="section-label">Use Case</p>
         <h2 class="section-title">Bio-Process Autonomous Manufacturing:<br>PrestigeBio Autonomous Laboratory</h2>
-        <p class="section-desc">A researcher's request becomes an experiment recipe, a virtual lab and a robot that dispenses reagent into a 6-well plate.</p>
-        <div class="flow">
-          <a class="flow-step" href="#dataset"><span>01</span><b>Dataset</b><p>Sim-to-Real dataset for pipette dispensing</p></a>
-          <div class="flow-arrow">→</div>
-          <a class="flow-step" href="#automation"><span>02</span><b>Automation</b><p>Physical AI robot manipulation with a multimodal LLM</p></a>
-          <div class="flow-arrow">→</div>
-          <a class="flow-step" href="#hmi"><span>03</span><b>HMI</b><p>Senescent-cell pretrained model for recipe generation</p></a>
+        <p class="section-desc">One request flows through the framework: the recipe sets up the virtual lab, and the robot carries it out in the real lab.</p>
+        <div class="flow4">
+          <div class="flow-step req"><span>▶</span><b>Request</b><p>“Make a 6-well plate recipe for a senescent-cell drug dose test.”</p></div>
+          <div class="hand"><i>→</i></div>
+          <a class="flow-step" href="#hmi"><span>01</span><b>HMI</b><p>Senescent-cell pretrained model writes the recipe</p></a>
+          <div class="hand"><i>→</i><small>recipe</small></div>
+          <a class="flow-step" href="#dataset"><span>02</span><b>Dataset</b><p>Virtual lab and Sim-to-Real data for pipette dispensing</p></a>
+          <div class="hand"><i>→</i><small>virtual lab · data</small></div>
+          <a class="flow-step" href="#automation"><span>03</span><b>Automation</b><p>Multimodal LLM agent runs the real robot</p></a>
         </div>
       </section>
 
+
+
+      <section class="block" id="hmi">
+        <p class="section-label">01 · HMI</p>
+        <h2 class="section-title">Senescent-Cell Pretrained Model for Experiment Recipes</h2>
+        <p class="section-desc">One sentence in, a 6-well recipe out: paper search, evidence extraction and recipe, with paper values and suggested values marked.</p>
+        <div class="demo hmi-wrap">
+          <figure class="vid">
+            <video src="./assets/video/hmi_recipe.mp4" poster="./assets/img/hmi_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+            <figcaption><span class="mono">UI</span><b>Senescent-cell recipe AI</b>paper search → evidence → recipe (UI in Korean)</figcaption>
+          </figure>
+        </div>
+        <a class="next" href="#dataset"><b>NEXT →</b>The recipe sets up the virtual lab</a>
+      </section>
+
       <section class="block" id="dataset">
-        <p class="section-label">01 · Dataset</p>
+        <p class="section-label">02 · Dataset</p>
         <h2 class="section-title">Sim-to-Real Dataset for Pipette Dispensing</h2>
-        <p class="section-desc">The virtual pipetting cell is built automatically in Isaac Sim, then a world model turns it into realistic lab scenes.</p>
+        <p class="section-desc">Following the recipe, the virtual pipetting cell is built automatically in Isaac Sim, and a world model turns it into realistic lab scenes.</p>
         <div class="demo pair">
           <figure class="vid">
             <video src="./assets/video/dataset_input.mp4" poster="./assets/img/dataset_input_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
@@ -104,10 +132,11 @@
             <figcaption><span class="mono">OUTPUT</span><b>Generated scenes</b>NVIDIA Cosmos · 3 lab environments</figcaption>
           </figure>
         </div>
+        <a class="next" href="#automation"><b>NEXT →</b>The robot acts in the real lab</a>
       </section>
 
       <section class="block" id="automation">
-        <p class="section-label">02 · Automation</p>
+        <p class="section-label">03 · Automation</p>
         <h2 class="section-title">Physical AI Robot Manipulation with a Multimodal LLM</h2>
         <p class="section-desc">The executor agent watches the camera, decides the next move and corrects itself on the real robot (closed loop).</p>
         <div class="demo">
@@ -118,18 +147,6 @@
           <figure class="vid">
             <video src="./assets/video/automation_pipetting.mp4" poster="./assets/img/pipetting_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
             <figcaption><span class="mono">DISPENSING</span><b>Aspirate ~10 ml, fill wells</b>retries after adding a learned path · 8× speed</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="block" id="hmi">
-        <p class="section-label">03 · HMI</p>
-        <h2 class="section-title">Senescent-Cell Pretrained Model for Experiment Recipes</h2>
-        <p class="section-desc">One sentence in, a 6-well recipe out: paper search, evidence extraction and recipe, with paper values and suggested values marked.</p>
-        <div class="demo hmi-wrap">
-          <figure class="vid">
-            <video src="./assets/video/hmi_recipe.mp4" poster="./assets/img/hmi_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-            <figcaption><span class="mono">UI</span><b>Senescent-cell recipe AI</b>paper search → evidence → recipe (UI in Korean)</figcaption>
           </figure>
         </div>
       </section>
